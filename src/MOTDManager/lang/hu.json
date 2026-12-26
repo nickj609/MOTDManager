@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "Elfogadom",
+  "page.ok": "OK",
+  "page.chat": "Olvasd el a szabályokat, majd kattints az {GOLD}Elfogadom{DEFAULT} gombra, vagy írd be: {GOLD}!agree{DEFAULT}.",
+  "page.mode": "{GOLD}{0}{DEFAULT}: a parancsokhoz írd be: {GOLD}!{1}{DEFAULT}.",
+  "page.countdown": "Fogadd el {0} alatt, különben kirúgunk"
+}

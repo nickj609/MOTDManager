@@ -1,0 +1,706 @@
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/csgostyles.vcss_c" />
+		<include src="s2r://panorama/styles/custom_game/motd.vcss_c" />
+	</styles>
+	<!-- MOTDManager's pages. 40 lines: src/MOTDManager/Pages/PageText.cs has the same number, MaxLines (a test compares them).
+	     The game rejects a layout with anything but: Panel and Label (id, class, hittest, Label also text), Image (also src),
+	     Button (id, class). So no html="true": an orange highlight is a label of its own -->
+	<Panel class="motd-screen" hittest="false">
+		<Panel id="motd-root" class="motd-root" hittest="false">
+			<Panel class="motd-bar motd-bar-left" hittest="false" />
+			<Panel class="motd-bar motd-bar-right" hittest="false" />
+			<Panel class="motd-content" hittest="false">
+				<Panel class="motd-banner" hittest="false" />
+				<Label class="motd-title stratum-bold-tf" text="{s:motd_title}" hittest="false" />
+				<Label class="motd-sub stratum-medium-tf" text="{s:motd_sub}" hittest="false" />
+				<Panel class="motd-body">
+					<Panel id="motd-line-0" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n0}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t0}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t0}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m0}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t0_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t0_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t0_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t0_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t0_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-1" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n1}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t1}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t1}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m1}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t1_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t1_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t1_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t1_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t1_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-2" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n2}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t2}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t2}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m2}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t2_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t2_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t2_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t2_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t2_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-3" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n3}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t3}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t3}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m3}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t3_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t3_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t3_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t3_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t3_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-4" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n4}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t4}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t4}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m4}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t4_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t4_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t4_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t4_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t4_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-5" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n5}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t5}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t5}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m5}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t5_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t5_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t5_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t5_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t5_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-6" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n6}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t6}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t6}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m6}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t6_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t6_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t6_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t6_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t6_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-7" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n7}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t7}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t7}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m7}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t7_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t7_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t7_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t7_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t7_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-8" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n8}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t8}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t8}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m8}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t8_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t8_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t8_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t8_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t8_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-9" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n9}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t9}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t9}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m9}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t9_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t9_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t9_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t9_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t9_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-10" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n10}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t10}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t10}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m10}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t10_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t10_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t10_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t10_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t10_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-11" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n11}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t11}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t11}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m11}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t11_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t11_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t11_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t11_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t11_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-12" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n12}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t12}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t12}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m12}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t12_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t12_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t12_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t12_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t12_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-13" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n13}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t13}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t13}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m13}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t13_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t13_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t13_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t13_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t13_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-14" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n14}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t14}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t14}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m14}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t14_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t14_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t14_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t14_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t14_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-15" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n15}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t15}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t15}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m15}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t15_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t15_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t15_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t15_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t15_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-16" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n16}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t16}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t16}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m16}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t16_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t16_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t16_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t16_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t16_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-17" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n17}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t17}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t17}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m17}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t17_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t17_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t17_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t17_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t17_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-18" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n18}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t18}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t18}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m18}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t18_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t18_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t18_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t18_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t18_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-19" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n19}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t19}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t19}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m19}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t19_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t19_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t19_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t19_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t19_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-20" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n20}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t20}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t20}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m20}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t20_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t20_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t20_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t20_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t20_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-21" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n21}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t21}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t21}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m21}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t21_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t21_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t21_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t21_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t21_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-22" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n22}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t22}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t22}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m22}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t22_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t22_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t22_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t22_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t22_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-23" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n23}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t23}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t23}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m23}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t23_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t23_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t23_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t23_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t23_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-24" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n24}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t24}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t24}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m24}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t24_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t24_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t24_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t24_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t24_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-25" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n25}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t25}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t25}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m25}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t25_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t25_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t25_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t25_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t25_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-26" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n26}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t26}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t26}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m26}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t26_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t26_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t26_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t26_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t26_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-27" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n27}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t27}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t27}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m27}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t27_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t27_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t27_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t27_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t27_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-28" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n28}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t28}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t28}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m28}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t28_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t28_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t28_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t28_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t28_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-29" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n29}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t29}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t29}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m29}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t29_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t29_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t29_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t29_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t29_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-30" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n30}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t30}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t30}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m30}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t30_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t30_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t30_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t30_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t30_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-31" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n31}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t31}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t31}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m31}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t31_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t31_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t31_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t31_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t31_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-32" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n32}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t32}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t32}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m32}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t32_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t32_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t32_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t32_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t32_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-33" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n33}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t33}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t33}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m33}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t33_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t33_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t33_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t33_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t33_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-34" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n34}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t34}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t34}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m34}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t34_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t34_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t34_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t34_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t34_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-35" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n35}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t35}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t35}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m35}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t35_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t35_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t35_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t35_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t35_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-36" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n36}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t36}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t36}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m36}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t36_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t36_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t36_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t36_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t36_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-37" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n37}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t37}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t37}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m37}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t37_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t37_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t37_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t37_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t37_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-38" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n38}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t38}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t38}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m38}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t38_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t38_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t38_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t38_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t38_4}" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="motd-line-39" class="motd-line" hittest="false">
+						<Panel class="motd-icon" hittest="false" />
+						<Panel class="motd-dot" hittest="false" />
+						<Label class="motd-num stratum-bold-tf" text="{s:motd_n39}" hittest="false" />
+						<Label class="motd-head stratum-bold-tf" text="{s:motd_t39}" hittest="false" />
+						<Panel class="motd-col" hittest="false">
+							<Label class="motd-text stratum-medium-tf" text="{s:motd_t39}" hittest="false" />
+							<Label class="motd-more stratum-medium-tf" text="{s:motd_m39}" hittest="false" />
+						</Panel>
+						<Panel class="motd-parts" hittest="false">
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t39_0}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t39_1}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t39_2}" hittest="false" />
+							<Label class="motd-hot stratum-bold-tf" text="{s:motd_t39_3}" hittest="false" />
+							<Label class="motd-part stratum-medium-tf" text="{s:motd_t39_4}" hittest="false" />
+						</Panel>
+					</Panel>
+				</Panel>
+				<Button id="motd-ok" class="motd-ok">
+					<Label class="motd-ok-label stratum-bold-tf" text="{s:motd_ok}" hittest="false" />
+				</Button>
+				<Label class="motd-time stratum-medium-tf" text="{s:motd_time}" hittest="false" />
+			</Panel>
+		</Panel>
+	</Panel>
+</root>

@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "Принимаю",
+  "page.ok": "ОК",
+  "page.chat": "Прочитайте правила, затем нажмите {GOLD}Принимаю{DEFAULT} или напишите {GOLD}!agree{DEFAULT}.",
+  "page.mode": "{GOLD}{0}{DEFAULT}: напишите {GOLD}!{1}{DEFAULT}, чтобы увидеть команды.",
+  "page.countdown": "Примите за {0}, иначе вас кикнут"
+}

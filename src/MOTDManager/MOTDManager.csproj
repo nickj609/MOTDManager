@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MOTDManager</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Release layout: mirrors game/csgo -->
+    <PublicDir Condition="'$(SolutionDir)' != '' And '$(SolutionDir)' != '*Undefined*'">$(SolutionDir)bin\$(Configuration)\$(TargetFramework)\Public\</PublicDir>
+    <PublicDir Condition="'$(PublicDir)' == ''">$(MSBuildProjectDirectory)\..\..\bin\$(Configuration)\$(TargetFramework)\Public\</PublicDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Provided by the server: never shipped next to the plugin -->
+    <PackageReference Include="CounterStrikeSharp.API" Version="1.0.378">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <!-- GameModeManager's API (capability game_mode:api), for the game mode that's running. Optional: at run time it comes from
+         GameModeManager's shared folder, and only Integrations/GameModeManager names its types. The oldest version with what it uses -->
+    <PackageReference Include="GameModeManager.Shared" Version="2.1.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="lang\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="MOTDManager.Tests" />
+  </ItemGroup>
+  <Target Name="PublicBuild" AfterTargets="AfterBuild">
+    <PropertyGroup>
+      <PluginDir>$(PublicDir)addons\counterstrikesharp\plugins\MOTDManager\</PluginDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_PublicFile Include="$(OutDir)MOTDManager.dll;$(OutDir)MOTDManager.pdb;$(OutDir)MOTDManager.deps.json" />
+      <_PublicLang Include="$(MSBuildProjectDirectory)\lang\*.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_PublicFile)" DestinationFolder="$(PluginDir)" />
+    <Copy SourceFiles="@(_PublicLang)" DestinationFolder="$(PluginDir)lang\" />
+  </Target>
+</Project>

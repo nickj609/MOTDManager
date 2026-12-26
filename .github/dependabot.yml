@@ -1,0 +1,29 @@
+# Keeps the SHA-pinned actions and the NuGet packages current: one pull request a week for each, with that week's updates
+# grouped, so pins don't go stale unnoticed. Its pull requests run the same checks as any other.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: nuget
+    directories:
+      - /src/*
+      - /tests/*
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    ignore:
+      # The versions MOTDManager builds against are the oldest ones servers need: raise them on purpose
+      - dependency-name: CounterStrikeSharp.API
+      - dependency-name: GameModeManager.Shared
+    groups:
+      nuget:
+        update-types: [minor, patch]

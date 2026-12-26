@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "Piekrītu",
+  "page.ok": "Labi",
+  "page.chat": "Izlasi noteikumus, tad spied {GOLD}Piekrītu{DEFAULT} vai raksti {GOLD}!agree{DEFAULT}.",
+  "page.mode": "{GOLD}{0}{DEFAULT}: raksti {GOLD}!{1}{DEFAULT}, lai redzētu komandas.",
+  "page.countdown": "Piekrīti {0} laikā, citādi tiksi izmests"
+}

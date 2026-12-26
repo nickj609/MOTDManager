@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "我同意",
+  "page.ok": "确定",
+  "page.chat": "请阅读规则，然后点击{GOLD}我同意{DEFAULT}，或输入 {GOLD}!agree{DEFAULT}。",
+  "page.mode": "{GOLD}{0}{DEFAULT}：输入 {GOLD}!{1}{DEFAULT} 查看指令。",
+  "page.countdown": "请在 {0} 内同意，否则将被踢出"
+}

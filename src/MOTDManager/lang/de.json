@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "Ich stimme zu",
+  "page.ok": "OK",
+  "page.chat": "Bitte lies die Regeln und klicke dann auf {GOLD}Ich stimme zu{DEFAULT} oder schreib {GOLD}!agree{DEFAULT}.",
+  "page.mode": "{GOLD}{0}{DEFAULT}: Schreib {GOLD}!{1}{DEFAULT} für die Befehle.",
+  "page.countdown": "Stimme in {0} zu, sonst wirst du gekickt"
+}

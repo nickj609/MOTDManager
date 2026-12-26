@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><title>The README's pictures of the pages. tools/render-visuals.ps1 draws them: #motd and #rules</title>
+<!-- The sizes and colors are the ones in ../motd.css: change them here too -->
+<style>
+*{box-sizing:border-box}
+html{background:#121113}
+body{margin:0;width:1000px;padding:30px 0;background:radial-gradient(circle at 50% 0,#33302b,#121113 75%);font-family:"Bahnschrift","Segoe UI",sans-serif;color:#e4e4e6;display:none}
+.page{position:relative;margin:0 auto;width:660px;padding:18px 28px 20px;background:linear-gradient(rgba(18,18,20,.95),rgba(8,8,10,.97));border:solid #f5a623;border-width:0 4px}
+.wide{width:860px}
+.art{display:block;width:100%;height:145px;margin-bottom:14px;border-radius:6px}small{display:block;font-size:16px;color:#a8a8ac}
+h1{margin:0;text-align:center;font-size:28px;color:#f2f2f2}.sub{text-align:center;font-size:17px;color:#9a9a9e}
+.body{margin-top:14px;padding:18px 22px;background:rgba(4,4,5,.7);border:1px solid #232325;border-radius:6px;display:flex;flex-wrap:wrap;font-size:19px}
+.body>div{width:100%;margin:4px 0;display:flex}
+.head{margin:24px 0 8px!important;font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f5a623;align-items:center}
+.body>div:first-child{margin-top:0!important}
+.num{width:26px;height:23px;margin:1px 12px 0 0;font-size:16px;font-weight:700;line-height:24px;text-align:center;color:#f5a623;background:#38260b;border-radius:4px}
+.cmd{width:49.5%!important}.cmd .num{width:auto;min-width:78px;height:25px;padding:0 9px;color:#ececec;background:#1e1e21;border:1px solid #38383c}
+.dot{width:6px;height:6px;margin:9px 14px 0 6px;background:#f5a623}
+b{color:#f5a623}
+.note{margin:8px 0!important;padding:8px 14px;background:#1b1409;border-radius:4px}
+.warn{margin:16px 0 4px!important;padding:10px 14px;background:#1c0c0b;border-left:3px solid #e5534b;color:#f2f2f2;align-items:center}
+i{flex:none;width:20px;height:20px;margin-right:9px;background:#f5a623;-webkit-mask:var(--i) 0 0/100% 100%}.warn i{width:26px;height:26px;margin-right:13px;background:#e5534b}
+.ok{width:240px;height:44px;margin:16px auto 0;background:#242427;border:1px solid #3c3c3f;border-radius:6px;text-align:center;line-height:43px;font-size:18px;color:#fff}
+.time{margin-top:10px;text-align:center;font-size:16px;color:#9a9a9e}
+
+</style>
+<body><svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="base" x2="0" y2="1"><stop stop-color="#1b1917"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy="1.05" r=".62"><stop stop-color="#d4801a" stop-opacity=".42"/><stop offset=".5" stop-color="#d4801a" stop-opacity=".12"/><stop offset="1" stop-color="#d4801a" stop-opacity="0"/></radialGradient>
+<linearGradient id="blade"><stop stop-color="#f5a623" stop-opacity=".3"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#f5a623" stop-opacity="0"/><stop offset=".5" stop-color="#f5a623"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></linearGradient>
+<g id="side"><path d="M0 0H210L75 290H0Z" fill="#f5a623" opacity=".07"/><path d="M0 0H96L-39 290H0Z" fill="url(#blade)"/><path d="M238 0H246L111 290H103Z" fill="#f5a623" opacity=".55"/><path d="M262 0H264L129 290H127Z" fill="#fff" opacity=".18"/></g>
+</defs></svg>
+<div id="page-motd" hidden><div class="page wide">
+<svg class="art" viewBox="0 0 1624 290"><rect width="1624" height="290" fill="url(#base)"/><rect width="1624" height="290" fill="url(#glow)"/><use href="#side"/><use href="#side" transform="translate(1624 0) scale(-1 1)"/>
+<text x="812" y="158" text-anchor="middle" font-size="112" font-weight="700" letter-spacing="10" fill="#fff">EXAMPLE<tspan fill="#f5a623" letter-spacing="3">.gg</tspan></text>
+<text x="815" y="226" text-anchor="middle" font-size="31" font-weight="600" letter-spacing="7" fill="#c9c9ce">COUNTER-STRIKE 2 COMMUNITY</text><rect y="286" width="1624" height="4" fill="url(#edge)"/></svg>
+<div class="body">
+<div class="head"><i style="--i:url(../images/star.png)"></i>Welcome</div>
+<div><span>Thanks for playing on <b>Example.gg</b>.</span></div>
+<div><span>Every game mode here runs on one server, and players vote for what's next.</span></div>
+<div class="note"><span>New here? Type <b>!game</b> for the menu.</span></div>
+<div class="head"><i style="--i:url(../images/flag.png)"></i>Game modes</div>
+<div><span class="dot"></span><span><b>Competitive and Casual</b> The classics</span></div>
+<div><span class="dot"></span><span><b>Retakes, Executes and Prefire</b> Practice for real matches</span></div>
+<div><span class="dot"></span><span><b>Surf, Bhop and KZ</b> Timers and records</span></div>
+<div class="head"><i style="--i:url(../images/command.png)"></i>Commands</div>
+<div class="cmd"><span class="num">!game</span>Menu</div><div class="cmd"><span class="num">!rules</span>Server rules</div>
+<div class="cmd"><span class="num">!rtv</span>New map</div><div class="cmd"><span class="num">!nominate</span>Suggest a map</div>
+</div><div class="ok">OK</div></div></div>
+<div id="page-rules" hidden><div class="page"><h1>Example.gg</h1><div class="sub">Play fair, be decent and have fun</div>
+<div class="body">
+<div class="head"><i style="--i:url(../images/shield.png)"></i>Server rules</div>
+<div><span class="num">1</span>No bullying, harassment or threats</div><div><span class="num">2</span>No cheats, scripts or exploits</div><div><span class="num">3</span>No griefing or hurting teammates on purpose</div><div><span class="num">4</span>No mic or chat spam</div>
+<div class="warn"><i style="--i:url(../images/warning.png)"></i><span>Break the rules and you can be muted, kicked or banned<small>Admins have the final say</small></span></div>
+<div class="head"><i style="--i:url(../images/clock.png)"></i>Timer commands</div>
+<div class="cmd"><span class="num">!r</span>Back to the start</div><div class="cmd"><span class="num">!hide</span>Hide other players</div>
+<div class="cmd"><span class="num">!maptop</span>Best times</div><div class="cmd"><span class="num">!sr</span>Server record</div>
+</div><div class="ok">I agree</div><div class="time">Accept within 0:47 or you'll be kicked</div></div></div>
+<script>document.body.style.display="block";(document.getElementById("page-"+(location.hash.slice(1)||"motd"))).hidden=false</script></body>
