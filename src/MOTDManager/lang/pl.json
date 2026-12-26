@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "Akceptuję",
+  "page.ok": "OK",
+  "page.chat": "Przeczytaj zasady, a potem kliknij {GOLD}Akceptuję{DEFAULT} lub wpisz {GOLD}!agree{DEFAULT}.",
+  "page.mode": "{GOLD}{0}{DEFAULT}: wpisz {GOLD}!{1}{DEFAULT}, aby zobaczyć komendy.",
+  "page.countdown": "Zaakceptuj w ciągu {0} albo zostaniesz wyrzucony"
+}

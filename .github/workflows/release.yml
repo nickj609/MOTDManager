@@ -1,0 +1,185 @@
+name: Build & Release
+
+# Merging to main publishes a release when ModuleVersion in src/MOTDManager/Plugin.cs is a version without a release.
+# Merges that don't change the version only build. Pull requests build too, with the zips and the notes to look at. The
+# wiki follows releases.
+
+permissions: {}
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Publish again by hand, e.g. after a failed run
+  workflow_dispatch:
+
+# One run at a time on main, in order: two merges close together would race for the same release and wiki push. A run that
+# may be publishing is never cancelled; a pull request's older run is.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      publish: ${{ steps.package.outputs.publish }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/check-version.ps1
+
+      - name: Build and package
+        id: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = (.github/scripts/package-release.ps1 -OutDir "$env:RUNNER_TEMP/release" | Select-Object -Last 1)
+          $version = [regex]::Match((Split-Path $zip -Leaf), 'MOTDManager_v(.+)\.zip').Groups[1].Value
+          if (-not $version) { "No version in the package's name: $zip"; exit 1 }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+          $publish = "false"
+          if ("${{ github.event_name }}" -ne "pull_request") {
+            gh release view "v$version" --repo "${{ github.repository }}" *> $null
+            if ($LASTEXITCODE -ne 0) { $publish = "true" } else { "v$version already has a release: nothing to publish." }
+            $global:LASTEXITCODE = 0
+          }
+          "publish=$publish" >> $env:GITHUB_OUTPUT
+
+          # Without the ready-made Workshop item's ID in the docs, players only get a mouse pointer
+          if ($publish -eq "true" -and (Select-String -Quiet -CaseSensitive -SimpleMatch 'WORKSHOP_ID' README.md, docs/wiki/*.md)) {
+            "Publish the Workshop addon and put its ID where README.md and docs/wiki say WORKSHOP_ID before releasing."
+            exit 1
+          }
+
+      # Here too, not only in ci.yml: publishing waits for this job, not for that workflow
+      - name: Test
+        run: |
+          dotnet test MOTDManager.sln -c Release
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Check translations
+        run: .github/scripts/check-translations.ps1
+
+      - name: Check docs
+        run: .github/scripts/check-docs.ps1
+
+      - name: Check the Workshop addon
+        run: .github/scripts/check-addon.ps1
+
+      - name: Write release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The commit on a pull request is GitHub's test merge, which has no pull request of its own
+          $sha = "${{ github.event.pull_request.head.sha || github.sha }}"
+          .github/scripts/release-notes.ps1 -Repo "${{ github.repository }}" -Sha $sha -OutFile "$env:RUNNER_TEMP/release/notes.md"
+          Get-Content "$env:RUNNER_TEMP/release/notes.md" -Raw >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release
+          path: ${{ runner.temp }}/release/
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      id-token: write        # With attestations: signs where the zips were built (gh attestation verify)
+      attestations: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Download package
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release
+          path: release
+
+      - name: Attest the package
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: release/MOTDManager*_v*.zip
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "v$env:VERSION" "release/MOTDManager_v$env:VERSION.zip" "release/MOTDManager-addon-kit_v$env:VERSION.zip" `
+            --repo "${{ github.repository }}" `
+            --target "${{ github.sha }}" `
+            --title "MOTDManager v$env:VERSION" `
+            --notes-file release/notes.md
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Write Discord post
+        run: .github/scripts/discord-release.ps1 -Version "${{ needs.build.outputs.version }}" -Repo "${{ github.repository }}" -NotesFile release/notes.md
+
+  # docs/wiki is the source of the GitHub wiki: edit the pages there, because this replaces what's on the wiki. Only with a
+  # release, so the wiki never describes a version that isn't out yet; to publish a wiki fix between releases, run this
+  # workflow by hand (it then publishes no release, as the version has one already)
+  wiki:
+    needs: [build, publish]
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.build.result == 'success' &&
+      (needs.publish.result == 'success' || (github.event_name == 'workflow_dispatch' && needs.publish.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Publish wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.wiki.git" wiki
+          # Emptied first, so a page renamed or removed here goes from the wiki too (its history keeps it)
+          rm -f wiki/*.md
+          cp docs/wiki/*.md wiki/
+          cd wiki
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update from ${{ github.sha }}"
+          git push

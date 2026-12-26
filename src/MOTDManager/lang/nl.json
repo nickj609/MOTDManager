@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "Akkoord",
+  "page.ok": "OK",
+  "page.chat": "Lees de regels en klik dan op {GOLD}Akkoord{DEFAULT} of typ {GOLD}!agree{DEFAULT}.",
+  "page.mode": "{GOLD}{0}{DEFAULT}: typ {GOLD}!{1}{DEFAULT} voor de commando's.",
+  "page.countdown": "Ga binnen {0} akkoord of je wordt gekickt"
+}

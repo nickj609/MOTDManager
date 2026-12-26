@@ -1,0 +1,8 @@
+{
+  "plugin.prefix": "{RED}[MOTD]{DEFAULT}",
+  "page.agree": "Kabul ediyorum",
+  "page.ok": "Tamam",
+  "page.chat": "Lütfen kuralları oku, sonra {GOLD}Kabul ediyorum{DEFAULT} düğmesine tıkla ya da {GOLD}!agree{DEFAULT} yaz.",
+  "page.mode": "{GOLD}{0}{DEFAULT}: komutlar için {GOLD}!{1}{DEFAULT} yaz.",
+  "page.countdown": "{0} içinde kabul et, yoksa atılacaksın"
+}
