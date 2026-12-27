@@ -150,7 +150,7 @@ $important$sections
 
 ## Installation
 1. Download ``MOTDManager_v$version.zip`` and copy its ``addons`` folder to ``/csgo/``.
-2. Add the pages' Workshop addon to ``mm_extra_addons`` in MultiAddonManager's config. With GameModeManager, its own addon already has the pages.
+2. Add the pages' Workshop addon to ``mm_extra_addons`` in MultiAddonManager's config. Do this with GameModeManager too: its own addon only has its menus.
 3. Restart the server. The first start makes ``MOTDManager.json`` and the pages' text files next to it.
 
 ``MOTDManager-addon-kit_v$version.zip`` is only for making your own Workshop addon, with your own banner and colors: see [Workshop Addon](https://github.com/$Repo/wiki/Workshop-Addon). For everything else, see the [Wiki](https://github.com/$Repo/wiki).
