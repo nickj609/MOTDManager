@@ -46,12 +46,11 @@ Play fair, be decent and have fun
 [Pages](https://github.com/nickj609/MOTDManager/wiki/Pages) has everything a page can do.
 
 ## Using it with GameModeManager (optional)
-Install both, and there's nothing to set up:
+Install both, each with its own Workshop addon, and there's nothing else to set up:
 
 - Sections like `## Timer commands [Surf]` follow the current mode.
 - Players who don't get a page on joining see one chat line when a page has something for the mode.
 - `!game` gets a row for each page (GameModeManager 2.7.0 or newer).
-- GameModeManager's Workshop addon already has the pages.
 
 Without GameModeManager, put `css_motd_mode Surf` in your surf cfg. See [Game Modes](https://github.com/nickj609/MOTDManager/wiki/Game-Modes).
 
@@ -84,7 +83,7 @@ You need these on your server already, on Windows or Linux:
    ```
    mm_extra_addons "3863923166"
    ```
-   **Do you use GameModeManager?** Skip this step: its own addon (`3831211166`) already has the pages.
+   **Do you use GameModeManager?** Add it too: GameModeManager's own addon only has its menus.
 4. Restart the server. The first start makes `MOTDManager.json`, `motd.md` and `rules.md` in `/csgo/addons/counterstrikesharp/configs/plugins/MOTDManager/`.
 5. Put your own text in the two `.md` files, then run `css_motd_reload` in the server console.
 6. Join the server, and type `!motd` or `!rules`.
