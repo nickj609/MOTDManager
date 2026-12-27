@@ -8,7 +8,7 @@ using CounterStrikeSharp.API.Modules.Commands;
 namespace MOTDManager
 {
     // Define class
-    [MinimumApiVersion(369)]
+    [MinimumApiVersion(378)]
     public class Plugin : BasePlugin, IPluginConfig<Config>
     {
         // Define plugin properties
