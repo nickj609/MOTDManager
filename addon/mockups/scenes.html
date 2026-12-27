@@ -4,12 +4,14 @@
 *{box-sizing:border-box}
 html{background:#121113}
 body{margin:0;width:1000px;padding:30px 0;background:radial-gradient(circle at 50% 0,#33302b,#121113 75%);font-family:"Bahnschrift","Segoe UI",sans-serif;color:#e4e4e6;display:none}
-.page{position:relative;margin:0 auto;width:660px;padding:18px 28px 20px;background:linear-gradient(rgba(18,18,20,.95),rgba(8,8,10,.97));border:solid #f5a623;border-width:0 4px}
+.page{position:relative;display:flex;flex-direction:column;margin:0 auto;width:660px;padding:18px 20px 20px;background:linear-gradient(rgba(18,18,20,.95),rgba(8,8,10,.97));border:solid #f5a623;border-width:0 4px}
 .wide{width:860px}
-.art{display:block;width:100%;height:145px;margin-bottom:14px;border-radius:6px}small{display:block;font-size:16px;color:#a8a8ac}
+.art{display:block;flex:none;width:100%;height:145px;margin-bottom:14px;border-radius:6px}small{display:block;font-size:16px;color:#a8a8ac}
 h1{margin:0;text-align:center;font-size:28px;color:#f2f2f2}.sub{text-align:center;font-size:17px;color:#9a9a9e}
-.body{margin-top:14px;padding:18px 22px;background:rgba(4,4,5,.7);border:1px solid #232325;border-radius:6px;display:flex;flex-wrap:wrap;font-size:19px}
+.body{position:relative;overflow:hidden;align-content:flex-start;max-height:760px;margin-top:14px;padding:18px 22px;background:rgba(4,4,5,.7);border:1px solid #232325;border-radius:6px;display:flex;flex-wrap:wrap;font-size:19px}
+.wide .body{max-height:600px}
 .body>div{width:100%;margin:4px 0;display:flex}
+.body>.scroll{position:absolute;top:6px;right:6px;width:5px;height:588px;margin:0!important;background:#ffffff12;border-radius:3px}.scroll div{width:100%;background:#8b8b90;border-radius:3px}
 .head{margin:24px 0 8px!important;font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f5a623;align-items:center}
 .body>div:first-child{margin-top:0!important}
 .num{width:26px;height:23px;margin:1px 12px 0 0;font-size:16px;font-weight:700;line-height:24px;text-align:center;color:#f5a623;background:#38260b;border-radius:4px}
@@ -36,25 +38,78 @@ i{flex:none;width:20px;height:20px;margin-right:9px;background:#f5a623;-webkit-m
 <svg class="art" viewBox="0 0 1624 290"><rect width="1624" height="290" fill="url(#base)"/><rect width="1624" height="290" fill="url(#glow)"/><use href="#side"/><use href="#side" transform="translate(1624 0) scale(-1 1)"/>
 <text x="812" y="158" text-anchor="middle" textLength="590" lengthAdjust="spacingAndGlyphs" font-size="114" font-weight="700" letter-spacing="12" fill="#fff">EXAMPLE<tspan fill="#f5a623" letter-spacing="5">.gg</tspan></text>
 <text x="815" y="226" text-anchor="middle" textLength="522" lengthAdjust="spacingAndGlyphs" font-size="31" font-weight="600" letter-spacing="7" fill="#c9c9ce">COUNTER-STRIKE 2 COMMUNITY</text><rect y="286" width="1624" height="4" fill="url(#edge)"/></svg>
-<div class="body">
-<div class="head"><i style="--i:url(../images/star.png)"></i>Welcome</div>
-<div><span>Thanks for playing on <b>Example.gg</b>.</span></div>
-<div><span>Every game mode here runs on one server, and players vote for what's next.</span></div>
-<div class="note"><span>New here? Type <b>!game</b> for the menu.</span></div>
-<div class="head"><i style="--i:url(../images/flag.png)"></i>Game modes</div>
-<div><span class="dot"></span><span><b>Competitive and Casual</b> The classics</span></div>
-<div><span class="dot"></span><span><b>Retakes, Executes and Prefire</b> Practice for real matches</span></div>
-<div><span class="dot"></span><span><b>Surf, Bhop and KZ</b> Timers and records</span></div>
-<div class="head"><i style="--i:url(../images/command.png)"></i>Commands</div>
-<div class="cmd"><span class="num">!game</span>Menu</div><div class="cmd"><span class="num">!rules</span>Server rules</div>
-<div class="cmd"><span class="num">!rtv</span>New map</div><div class="cmd"><span class="num">!nominate</span>Suggest a map</div>
-</div><div class="ok">OK</div></div></div>
-<div id="page-rules" hidden><div class="page"><h1>Example.gg</h1><div class="sub">Play fair, be decent and have fun</div>
-<div class="body">
-<div class="head"><i style="--i:url(../images/shield.png)"></i>Server rules</div>
-<div><span class="num">1</span>No bullying, harassment or threats</div><div><span class="num">2</span>No cheats, scripts or exploits</div><div><span class="num">3</span>No griefing or hurting teammates on purpose</div><div><span class="num">4</span>No mic or chat spam</div>
-<div class="warn"><i style="--i:url(../images/warning.png)"></i><span>Break the rules and you can be muted, kicked or banned<small>Admins have the final say</small></span></div>
-<div class="head"><i style="--i:url(../images/command.png)"></i>Commands</div>
-<div class="cmd"><span class="num">!game</span>Menu</div><div class="cmd"><span class="num">!rtv</span>New map</div>
-</div><div class="ok">I agree</div><div class="time">Accept within 0:08 or you'll be kicked</div></div></div>
-<script>document.getElementById("lines").setAttribute("d",Array.from({length:39},(_,i)=>`M${6+15.6*i} 0l-135 290`).join(""));document.body.style.display="block";(document.getElementById("page-"+(location.hash.slice(1)||"motd"))).hidden=false</script></body>
+<div class="body"></div><div class="ok">OK</div></div></div>
+<div id="page-rules" hidden><div class="page"><h1></h1><div class="sub"></div><div class="body"></div><div class="ok">I agree</div><div class="time">Accept within 0:08 or you'll be kicked</div></div></div>
+<!-- The pages' text, as in a server's motd.md and rules.md -->
+<script type="text/plain" id="text-motd">
+## :star: Welcome
+Thanks for playing on **Example.gg**.
+Every game mode here runs on one server, and players vote for what's next.
+> New here? Type `!game` for the menu.
+## :flag: Game modes
+- **Competitive and Casual** The classics
+- **Deathmatch and Arms Race** Quick rounds, no waiting
+- **Retakes, Executes and Prefire** Practice for real matches
+- **1v1 Arenas, Aim and AWP** Work on your aim
+- **Surf, Bhop and KZ** Timers and records
+- **Hide N Seek, Soccer and Minigames** Something different
+## :command: Commands
+- `!game` Menu
+- `!rules` Server rules
+- `!rtv` New map
+- `!changemode` New game mode
+- `!nominate` Suggest a map
+- `!nextmap` What's next
+- `!timeleft` Time left
+- `!currentmode` Mode playing now
+## :people: How voting works
+1. Type `!rtv` when you want a new map
+2. Once enough players do, a vote opens
+3. Pick with the mouse. The map with the most votes wins
+4. Use `!nominate` first to get your map into the vote
+## :trophy: Website
+- **Example.gg** Servers and stats
+- Sign in with Steam to see your own profile
+## :chat: Playing together
+Say hi, call out enemies and help new players.
+! Break the rules and you can be muted, kicked or banned
+! Type !rules to read them
+</script>
+<script type="text/plain" id="text-rules">
+# Example.gg
+Play fair, be decent and have fun
+## :shield: Server rules
+1. No bullying, harassment or threats
+2. No racism, sexism or discrimination of any kind
+3. No gaslighting or targeting people. Friendly banter is okay
+4. No cheats, scripts or exploits
+5. No griefing, blocking or hurting teammates on purpose
+6. No mic or chat spam
+7. No offensive names, avatars or sprays
+8. No advertising or sharing personal information
+! Break the rules and you can be muted, kicked or banned
+! Admins have the final say
+## :command: Commands
+- `!game` Menu
+- `!rtv` New map
+</script>
+<script>
+document.getElementById("lines").setAttribute("d",Array.from({length:39},(_,i)=>`M${6+15.6*i} 0l-135 290`).join(""));
+// Each line of the text, as src/MOTDManager/Pages/PageText.cs reads it
+const name=location.hash.slice(1)||"motd",page=document.getElementById("page-"+name),body=page.querySelector(".body");
+const icon=file=>`<i style="--i:url(../images/${file}.png)"></i>`,hot=text=>text.replace(/(?:\*\*|`)(.+?)(?:\*\*|`)/g,"<b>$1</b>");
+const kinds=[
+ [/^## :(\w+): (.+)/,(_,file,text)=>`<div class="head">${icon(file)}${text}</div>`],
+ [/^- `(.+?)` (.+)/,(_,command,text)=>`<div class="cmd"><span class="num">${command}</span>${text}</div>`],
+ [/^- (.+)/,(_,text)=>`<div><span class="dot"></span><span>${hot(text)}</span></div>`],
+ [/^(\d+)\. (.+)/,(_,number,text)=>`<div><span class="num">${number}</span><span>${hot(text)}</span></div>`],
+ [/^> (.+)/,(_,text)=>`<div class="note"><span>${hot(text)}</span></div>`],
+ [/^! (.+)\n! (.+)/,(_,text,more)=>`<div class="warn">${icon("warning")}<span>${text}<small>${more}</small></span></div>`],
+ [/^(.+)/,(_,text)=>`<div><span>${hot(text)}</span></div>`]];
+let text=document.getElementById("text-"+name).textContent.trim().replace(/\r/g,"");
+text=text.replace(/^# (.+)\n(.+)\n/,(_,title,sub)=>{page.querySelector("h1").textContent=title;page.querySelector(".sub").textContent=sub;return ""});
+while(text){const [kind,draw]=kinds.find(([kind])=>kind.test(text));body.innerHTML+=draw(...text.match(kind));text=text.replace(kind,"").trimStart()}
+document.body.style.display="block";page.hidden=false;
+// More than fits scrolls: the bar beside it is as long as the part that shows
+if(body.scrollHeight>body.clientHeight)body.insertAdjacentHTML("beforeend",`<div class="scroll"><div style="height:${100*body.clientHeight/body.scrollHeight}%"></div></div>`);
+</script></body>
