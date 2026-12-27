@@ -8,7 +8,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.2" />
     <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
     <!-- The plugin leaves out CounterStrikeSharp's runtime (the server provides it); the tests need it to load the plugin's types.
          GameModeManager.Shared stays out on purpose: the plugin has to work without it (WorksWithoutGameModeManager) -->
     <PackageReference Include="CounterStrikeSharp.API" Version="1.0.378" />
