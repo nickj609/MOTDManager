@@ -11,7 +11,7 @@ Merging to `main` publishes a release when the version is new, so go through thi
 ## Before merging
 - [ ] Set the new version in `src/MOTDManager/Plugin.cs` (`ModuleVersion`). Versions follow [SemVer](https://semver.org): a patch for fixes, a minor version for new features, a major one for removed or changed settings.
 - [ ] The pull request's checks pass.
-- [ ] If anything in `addon` changed: the Workshop item is built with `tools/build-addon.ps1` and uploaded, you've seen it on a PC that isn't using your local build, and the pull request's **Upgrade notes** say that people with their own addon have to build it again. GameModeManager's addon has these files too, so build and upload that one as well.
+- [ ] If anything in `addon` changed: the Workshop item is built with `tools/build-addon.ps1` and uploaded, you've seen it on a PC that isn't using your local build, and the pull request's **Upgrade notes** say that people with their own addon have to build it again.
 - [ ] Tested on a server without GameModeManager: `!motd`, `!rules`, `!agree`, a page that opens on joining, `RequireAgree` with `Freeze` and `Kick`, `css_motd_mode`, `css_motd_reload`, a map change and `css_plugins reload MOTDManager`.
 - [ ] Tested with GameModeManager: a section for one mode, the chat line, and the pages' rows in `!game`.
 - [ ] If `addon/motd.css` changed: `addon/mockups/scenes.html` matches it, and `tools/render-visuals.ps1` has drawn the README's pictures again.

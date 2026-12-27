@@ -4,8 +4,7 @@ The game only draws files that players have, so the pages' look is in a Workshop
 
 | You use | Workshop item in `mm_extra_addons` |
 | ------- | ---------------------------------- |
-| MOTDManager alone, with the default look | `3863923166` |
-| MOTDManager with GameModeManager, with the default look | Nothing to add: GameModeManager's item, `3831211166`, has the pages |
+| The default look | `3863923166` |
 | Your own look | Your own item, from this guide |
 
 # What you need
@@ -106,15 +105,7 @@ For a later change, build again and **update the same item**. The ID stays the s
 Players get the new version when they rejoin. If Steam hasn't updated the item for them yet, restarting CS2 or Steam does it.
 
 # With GameModeManager's addon
-[GameModeManager](https://github.com/nickj609/GameModeManager) adds its own Workshop item, `3831211166`, to MultiAddonManager by itself. It has the menus and also these pages, with the `motd` layout and the `default` banner.
-
-**With the default look**, use it as it is: keep `Layout` on `motd` and add nothing to `mm_extra_addons`.
-
-**With your own look**, use both:
-
-1. Build yours with another `-Layout` name, like `-Layout my_motd`. Not `motd`: two addons with the same file replace each other, and you can't be sure which one players see.
-2. Upload it and add its ID to `mm_extra_addons`. GameModeManager keeps adding its own item for the menus.
-3. Set `"Layout": "my_motd"` in `MOTDManager.json` and restart the server.
+[GameModeManager](https://github.com/nickj609/GameModeManager) adds its own Workshop item, `3831211166`, to MultiAddonManager by itself. It only has the menus, so `mm_extra_addons` still needs the item with the pages: `3863923166`, or yours. The two don't clash.
 
 # After an update of MOTDManager
 When a release's notes say the addon changed, download the new kit, copy your banners and changes into it, build, and update your item. Otherwise your addon keeps working as it is.
@@ -137,7 +128,7 @@ When a release's notes say the addon changed, download the new kit, copy your ba
 1. MultiAddonManager is loaded: `meta list` in the server console shows it.
 2. The ID in `mm_extra_addons` is right, and you restarted the server after changing it.
 3. The item is Public or Unlisted.
-4. `Layout` in `MOTDManager.json` is the same as the `-Layout` you built with, or `motd` for the ready-made addon and GameModeManager's.
+4. `Layout` in `MOTDManager.json` is the same as the `-Layout` you built with, or `motd` for the ready-made addon.
 5. You changed `motd.xml`? Go back to the kit's file and build again.
 6. Leave the server, restart CS2 and join again.
 

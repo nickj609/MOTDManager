@@ -8,7 +8,7 @@ Make sure these are on your server, on Windows or Linux:
 
 ## Installation
 1. Copy the `addons` folder from `MOTDManager_v<version>.zip` ([latest release](https://github.com/nickj609/MOTDManager/releases/latest)) to `/csgo/`.
-2. Add `3863923166` to `mm_extra_addons` in `/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`. Skip this if you use GameModeManager: its addon already has the pages.
+2. Add `3863923166` to `mm_extra_addons` in `/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`. Do it with GameModeManager too: its own addon only has its menus.
 3. Restart the server. That makes `MOTDManager.json`, `motd.md` and `rules.md` in `/csgo/addons/counterstrikesharp/configs/plugins/MOTDManager/`.
 4. Put your own text in the `.md` files, and run `css_motd_reload` in the server console.
 5. Join the server and type `!motd` or `!rules`.

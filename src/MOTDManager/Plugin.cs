@@ -8,12 +8,12 @@ using CounterStrikeSharp.API.Modules.Commands;
 namespace MOTDManager
 {
     // Define class
-    [MinimumApiVersion(369)]
+    [MinimumApiVersion(378)]
     public class Plugin : BasePlugin, IPluginConfig<Config>
     {
         // Define plugin properties
         public override string ModuleName => "MOTDManager";
-        public override string ModuleVersion => "1.0.0";
+        public override string ModuleVersion => "1.0.1";
         public override string ModuleAuthor => "Striker-Nick";
         public override string ModuleDescription => "Your server's own pages, like the old MOTD window: a welcome message, the rules, or anything else.";
 
