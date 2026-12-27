@@ -20,7 +20,7 @@ $mockups = "file:///" + ((Join-Path (Split-Path -Parent $PSScriptRoot) "addon\mo
 # Each picture: the page and scene, its size, then where it goes
 $pictures = @(
     @("scenes.html#motd", "1000,765", $ReadmeDir, "motd.png"),
-    @("scenes.html#rules", "1000,651", $ReadmeDir, "rules.png"),
+    @("scenes.html#rules", "1000,617", $ReadmeDir, "rules.png"),
     @("thumbnail.html", "1280,720", $WorkshopDir, "thumbnail.png"),
     @("thumbnail.html#motd", "1280,720", $WorkshopDir, "screenshots\1_motd.png"),
     @("thumbnail.html#rules", "1280,720", $WorkshopDir, "screenshots\2_rules.png")

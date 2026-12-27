@@ -20,7 +20,7 @@ b{color:#f5a623}
 .warn{margin:16px 0 4px!important;padding:10px 14px;background:#1c0c0b;border-left:3px solid #e5534b;color:#f2f2f2;align-items:center}
 i{flex:none;width:20px;height:20px;margin-right:9px;background:#f5a623;-webkit-mask:var(--i) 0 0/100% 100%}.warn i{width:26px;height:26px;margin-right:13px;background:#e5534b}
 .ok{width:240px;height:44px;margin:16px auto 0;background:#242427;border:1px solid #3c3c3f;border-radius:6px;text-align:center;line-height:43px;font-size:18px;color:#fff}
-.time{margin-top:10px;text-align:center;font-size:16px;color:#9a9a9e}
+.time{margin-top:10px;text-align:center;font-size:16px;color:#ff5a4f}
 
 </style>
 <body><svg width="0" height="0" style="position:absolute"><defs>
@@ -28,12 +28,14 @@ i{flex:none;width:20px;height:20px;margin-right:9px;background:#f5a623;-webkit-m
 <radialGradient id="glow" cx=".5" cy="1.05" r=".62"><stop stop-color="#d4801a" stop-opacity=".42"/><stop offset=".5" stop-color="#d4801a" stop-opacity=".12"/><stop offset="1" stop-color="#d4801a" stop-opacity="0"/></radialGradient>
 <linearGradient id="blade"><stop stop-color="#f5a623" stop-opacity=".3"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></linearGradient>
 <linearGradient id="edge"><stop stop-color="#f5a623" stop-opacity="0"/><stop offset=".5" stop-color="#f5a623"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></linearGradient>
-<g id="side"><path d="M0 0H210L75 290H0Z" fill="#f5a623" opacity=".07"/><path d="M0 0H96L-39 290H0Z" fill="url(#blade)"/><path d="M238 0H246L111 290H103Z" fill="#f5a623" opacity=".55"/><path d="M262 0H264L129 290H127Z" fill="#fff" opacity=".18"/></g>
+<linearGradient id="fade" gradientUnits="userSpaceOnUse" x2="495"><stop stop-color="#fff" stop-opacity=".055"/><stop offset=".45" stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="in"><stop stop-color="#f5a623" stop-opacity="0"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
+<g id="side"><path id="lines" stroke="url(#fade)" stroke-width="1.7"/><rect x="442" y="214" width="88" height="2.4" fill="url(#in)"/><path d="M0 0H210L75 290H0Z" fill="#f5a623" opacity=".07"/><path d="M0 0H96L-39 290H0Z" fill="url(#blade)"/><path d="M238 0H246L111 290H103Z" fill="#f5a623" opacity=".55"/><path d="M262 0H264L129 290H127Z" fill="#fff" opacity=".18"/></g>
 </defs></svg>
 <div id="page-motd" hidden><div class="page wide">
 <svg class="art" viewBox="0 0 1624 290"><rect width="1624" height="290" fill="url(#base)"/><rect width="1624" height="290" fill="url(#glow)"/><use href="#side"/><use href="#side" transform="translate(1624 0) scale(-1 1)"/>
-<text x="812" y="158" text-anchor="middle" font-size="112" font-weight="700" letter-spacing="10" fill="#fff">EXAMPLE<tspan fill="#f5a623" letter-spacing="3">.gg</tspan></text>
-<text x="815" y="226" text-anchor="middle" font-size="31" font-weight="600" letter-spacing="7" fill="#c9c9ce">COUNTER-STRIKE 2 COMMUNITY</text><rect y="286" width="1624" height="4" fill="url(#edge)"/></svg>
+<text x="812" y="158" text-anchor="middle" textLength="590" lengthAdjust="spacingAndGlyphs" font-size="114" font-weight="700" letter-spacing="12" fill="#fff">EXAMPLE<tspan fill="#f5a623" letter-spacing="5">.gg</tspan></text>
+<text x="815" y="226" text-anchor="middle" textLength="522" lengthAdjust="spacingAndGlyphs" font-size="31" font-weight="600" letter-spacing="7" fill="#c9c9ce">COUNTER-STRIKE 2 COMMUNITY</text><rect y="286" width="1624" height="4" fill="url(#edge)"/></svg>
 <div class="body">
 <div class="head"><i style="--i:url(../images/star.png)"></i>Welcome</div>
 <div><span>Thanks for playing on <b>Example.gg</b>.</span></div>
@@ -52,8 +54,7 @@ i{flex:none;width:20px;height:20px;margin-right:9px;background:#f5a623;-webkit-m
 <div class="head"><i style="--i:url(../images/shield.png)"></i>Server rules</div>
 <div><span class="num">1</span>No bullying, harassment or threats</div><div><span class="num">2</span>No cheats, scripts or exploits</div><div><span class="num">3</span>No griefing or hurting teammates on purpose</div><div><span class="num">4</span>No mic or chat spam</div>
 <div class="warn"><i style="--i:url(../images/warning.png)"></i><span>Break the rules and you can be muted, kicked or banned<small>Admins have the final say</small></span></div>
-<div class="head"><i style="--i:url(../images/clock.png)"></i>Timer commands</div>
-<div class="cmd"><span class="num">!r</span>Back to the start</div><div class="cmd"><span class="num">!hide</span>Hide other players</div>
-<div class="cmd"><span class="num">!maptop</span>Best times</div><div class="cmd"><span class="num">!sr</span>Server record</div>
-</div><div class="ok">I agree</div><div class="time">Accept within 0:47 or you'll be kicked</div></div></div>
-<script>document.body.style.display="block";(document.getElementById("page-"+(location.hash.slice(1)||"motd"))).hidden=false</script></body>
+<div class="head"><i style="--i:url(../images/command.png)"></i>Commands</div>
+<div class="cmd"><span class="num">!game</span>Menu</div><div class="cmd"><span class="num">!rtv</span>New map</div>
+</div><div class="ok">I agree</div><div class="time">Accept within 0:08 or you'll be kicked</div></div></div>
+<script>document.getElementById("lines").setAttribute("d",Array.from({length:39},(_,i)=>`M${6+15.6*i} 0l-135 290`).join(""));document.body.style.display="block";(document.getElementById("page-"+(location.hash.slice(1)||"motd"))).hidden=false</script></body>
